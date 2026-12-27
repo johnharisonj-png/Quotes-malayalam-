@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100f17">
+<title>Love Lines Malayalam</title>
+<style>
+:root{color-scheme:dark;--bg:#100f17;--panel:#1d1a26;--line:#393044;--lav:#e2bff1;--pink:#ff9cc8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:system-ui,-apple-system,"Noto Sans Malayalam",sans-serif}
+main{max-width:760px;margin:auto;padding:16px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:22px;margin:10px 0;font-weight:800}.iconbtn,button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:10px 13px;background:#382744;color:white}
+.hero{margin:12px 0 16px;padding:22px;border-radius:24px;background:linear-gradient(135deg,#382744,#211b2d);border:1px solid #6c4e7a}
+.kicker{font-size:11px;letter-spacing:1.4px;color:var(--lav)}.hero h2{font-size:25px;line-height:1.5;margin:12px 0}.muted{color:#c7b ccd}.search{width:100%;padding:15px 16px;border:1px solid var(--line);border-radius:15px;background:var(--panel);color:white;font-size:16px}
+.chips{display:flex;gap:8px;overflow:auto;padding:13px 0}.chip{white-space:nowrap;border:1px solid var(--line);background:var(--panel);padding:9px 13px;border-radius:30px;color:#eee}.chip.active{background:#6b4a7b;border-color:#a67cba}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:17px;margin:0 0 12px}.row{display:flex;align-items:center;gap:8px}.tag{font-size:11px;color:var(--lav);background:#382744;padding:5px 10px;border-radius:30px}.spacer{flex:1}.heart{background:transparent;color:var(--pink);font-size:22px;padding:2px 6px}.mal{font-size:21px;line-height:1.65;font-weight:750;margin:10px 0}.man{font-size:14px;line-height:1.6;color:#c7b ccd;margin:8px 0 14px}.actions{display:flex;align-items:center;gap:8px}.actions button{font-size:14px}.share{background:#4a3658}.empty{text-align:center;padding:36px;color:#c7b ccd}
+footer{text-align:center;color:#91869c;font-size:12px;padding:20px}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><h1>Love Lines Malayalam ❤️</h1><button id="savedToggle" class="iconbtn" aria-label="Show saved quotes">♡ Saved</button></div>
+  <section class="hero"><div class="kicker">A LITTLE LOVE, IN EVERY LINE ✨</div><h2>വാക്കുകളിൽ പറയാം<br>മനസ്സിലെ ഇഷ്ടം ❤️</h2><div style="color:#d1c2d9">Malayalam • Manglish • Feelings</div></section>
+  <input id="search" class="search" placeholder="Search quotes or categories…" aria-label="Search quotes">
+  <div class="chips" id="chips"></div>
+  <section id="quotes"></section>
+  <footer>Made with ❤️ for Malayalam quote lovers</footer>
+</main>
+<script>
+const data=[
+["ചിലരോട് സംസാരിക്കുമ്പോൾ മാത്രം മനസ്സ് സന്തോഷിക്കും ❤️","Chilarodu samsarikkumbol mathram manass santhoshikkum ❤️","Love"],
+["നിന്നെ കാണുമ്പോൾ അറിയാതെ ഒരു ചിരി വരും. അതാണ് എന്റെ ഇഷ്ടം. 🤍","Ninne kaanumbol ariyathe oru chiri varum. Athaan ente ishtam. 🤍","Crush"],
+["ദൂരെയാണെങ്കിലും മനസ്സിൽ നീ എപ്പോഴും അടുത്താണ്. 🌙","Doore aanenkilum manassil nee eppozhum aduthaanu. 🌙","Long Distance"],
+["ചില ഓർമ്മകൾ മായില്ല… ചില ആളുകളെ മറക്കാനും പറ്റില്ല. 🥀","Chila ormakal maayilla… chila aalukale marakkanum pattilla. 🥀","Heartbreak"],
+["ഒരു മെസേജ് മതി, ചില ദിവസങ്ങൾ തന്നെ മനോഹരമാകാൻ. 💌","Oru message mathi, chila divasangal thanne manoharamakaan. 💌","Love"],
+["പറയാത്ത ഇഷ്ടങ്ങൾക്കാണ് ചിലപ്പോൾ ഏറ്റവും കൂടുതൽ കഥകൾ. ✨","Parayatha ishtangalkkaanu chilappol ettavum kooduthal kadhakal. ✨","Crush"],
+["നീ കൂടെയുണ്ടെങ്കിൽ ചെറിയ കാര്യങ്ങൾ പോലും വലിയ സന്തോഷമാണ്. 🫶","Nee koode undenkil cheriya karyangal polum valiya santhoshamaanu. 🫶","Love"],
+["മറക്കാൻ ശ്രമിക്കുന്നതും ഓർത്തുപോകുന്നതും ഒരേ ആളെയാകുമ്പോൾ…","Marakkan sramikkunnathum orthu pokunnathum ore aaleyaakumbol…","Heartbreak"],
+["എത്ര തിരക്കുണ്ടെങ്കിലും നിനക്കായി സമയം കണ്ടെത്തും. 🤍","Ethra thirakkundenkilum ninakkaayi samayam kandethum. 🤍","Love"],
+["രാത്രി ശാന്തമാണ്… പക്ഷേ മനസ്സിൽ ഒരുപാട് ചിന്തകളുണ്ട്. 🌙","Raathri shanthamaanu… pakshe manassil orupaadu chinthakal undu. 🌙","Night Feelings"]
+];
+const cats=["All","Love","Crush","Heartbreak","Long Distance","Night Feelings"];
+let category="All",savedOnly=false;
+let saved=new Set(JSON.parse(localStorage.getItem("llm_saved")||"[]"));
+const chips=document.getElementById("chips"),list=document.getElementById("quotes"),search=document.getElementById("search");
+function renderChips(){chips.innerHTML="";cats.forEach(c=>{let b=document.createElement("button");b.className="chip"+(category===c?" active":"");b.textContent=c;b.onclick=()=>{category=c;renderChips();render()};chips.appendChild(b)})}
+function esc(s){return s.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#039;")}
+function render(){const q=search.value.toLowerCase().trim();let items=data.map((v,i)=>({...{ml:v[0],mg:v[1],cat:v[2],i}})).filter(v=>(category==="All"||v.cat===category)&&(!savedOnly||saved.has(v.i))&&(!q||(v.ml+" "+v.mg+" "+v.cat).toLowerCase().includes(q)));list.innerHTML="";
+if(!items.length){list.innerHTML='<div class="empty">No quotes found. Try another search.</div>';return}
+items.forEach(v=>{const el=document.createElement("article");el.className="card";el.innerHTML=`<div class="row"><span class="tag">${esc(v.cat)}</span><span class="spacer"></span><button class="heart" aria-label="Save quote">${saved.has(v.i)?"♥":"♡"}</button></div><div class="mal">${esc(v.ml)}</div><div class="man">${esc(v.mg)}</div><div class="actions"><button class="copy">▢ Copy</button><span class="spacer"></span><button class="share">↗ Share</button></div>`;
+el.querySelector(".heart").onclick=()=>{saved.has(v.i)?saved.delete(v.i):saved.add(v.i);localStorage.setItem("llm_saved",JSON.stringify([...saved]));render()};
+el.querySelector(".copy").onclick=async()=>{try{await navigator.clipboard.writeText(v.ml+"\n"+v.mg);alert("Quote copied!")}catch(e){prompt("Copy your quote:",v.ml+"\n"+v.mg)}};
+el.querySelector(".share").onclick=async()=>{const text=v.ml+"\n\n"+v.mg+"\n\n— Love Lines Malayalam";if(navigator.share){try{await navigator.share({text})}catch(e){}}else{try{await navigator.clipboard.writeText(text);alert("Quote copied — paste it into your app")}catch(e){prompt("Copy your quote:",text)}}};
+list.appendChild(el)})}
+search.addEventListener("input",render);document.getElementById("savedToggle").onclick=()=>{savedOnly=!savedOnly;document.getElementById("savedToggle").textContent=savedOnly?"♥ Saved":"♡ Saved";render()};
+renderChips();render();
+</script>
+</body>
+</html>
